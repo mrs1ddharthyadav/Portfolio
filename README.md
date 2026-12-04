@@ -11,7 +11,8 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no cookies or track
 - **Bug hunt.** One deliberate typo is hidden on the page. Finding it opens a formatted bug report. It's a small demo of the QA mindset.
 - **Light and dark themes.** Follows the system setting and remembers the visitor's choice.
 - **Motion.** Kinetic name reveal, tools marquee, count-up numbers, and scroll-driven reveals plus a progress bar in browsers that support CSS scroll timelines. All motion is switched off under `prefers-reduced-motion`.
-- **Sections.** Record (with the Cerebellum Academy promotion path), Method, Case files (J.A.R.V.I.S.), Toolkit, Contact.
+- **Sections.** Record (with the Cerebellum Academy promotion path), Method, Case files (J.A.R.V.I.S.), Toolkit, CV, Contact.
+- **ATS-friendly CV.** `cv/` is a readable web version with a download button. The PDF uses one column, standard headings, a real text layer in Calibri, and month-year dates on every role, so automated résumé screeners parse it cleanly.
 
 ## Structure
 
