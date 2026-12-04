@@ -8,6 +8,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no cookies or track
 ## What's on the page
 
 - **Test-runner hero.** The career is shown as a passing test suite that types itself out, with a *Run again* button.
+- **A terminal you can type into.** After the test run, visitors get a prompt. `help` lists the commands: `about`, `experience`, `skills`, `projects`, `cv`, `contact`, `email`, `linkedin`, `github`, `ls`, `cd <section>`, `theme`, `test`, `bug`, `history`, `echo`, `date`, `whoami`, `clear`. It has Tab completion, ↑/↓ history and "did you mean" suggestions for typos. `experience` and `skills` read from the page, so they never drift from it.
 - **Bug hunt.** One deliberate typo is hidden on the page. Finding it opens a formatted bug report. It's a small demo of the QA mindset.
 - **Light and dark themes.** Follows the system setting and remembers the visitor's choice.
 - **Motion.** Kinetic name reveal, tools marquee, count-up numbers, and scroll-driven reveals plus a progress bar in browsers that support CSS scroll timelines. All motion is switched off under `prefers-reduced-motion`.

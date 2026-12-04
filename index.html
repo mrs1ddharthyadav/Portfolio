@@ -90,28 +90,34 @@
         </p>
       </div>
 
-      <!-- A career, written as a passing test suite -->
+      <!-- A career, written as a passing test suite — and a terminal visitors can type into -->
       <figure class="terminal" aria-labelledby="terminal-cap">
         <div class="terminal__bar">
           <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="mono">sangam-yadav.test.js</span>
           <button type="button" class="terminal__replay mono" data-replay>Run again</button>
         </div>
-        <div class="terminal__body mono" data-terminal>
+        <div class="terminal__body mono" data-terminal-body>
+          <div class="t-out" data-terminal role="log" aria-live="polite" aria-label="Terminal output">
           <p class="t-cmd"><span class="t-prompt">$</span> npx test sangam-yadav</p>
           <p class="t-file"><span class="t-pass">PASS</span> career.test.js</p>
           <p class="t-ok">audits calls &amp; emails against compliance rules</p>
           <p class="t-ok">leads calibration so every auditor scores alike</p>
           <p class="t-ok">promoted: support &rarr; quality analyst <span class="t-dim">(2024)</span></p>
-          <p class="t-ok">promoted: PR team &rarr; operations executive <span class="t-dim">(2026)</span></p>
+          <p class="t-ok">promoted: career counselor &rarr; operations executive <span class="t-dim">(2026)</span></p>
           <p class="t-file"><span class="t-pass">PASS</span> projects.test.js</p>
           <p class="t-ok">ships J.A.R.V.I.S. &mdash; 65 PC actions, works offline</p>
           <p class="t-ok">asks &ldquo;Are you sure?&rdquo; before anything risky</p>
-          <p class="t-sum"><span class="t-label">Tests:</span> <span class="t-green">7 passed</span>, 7 total</p>
+          <p class="t-sum"><span class="t-label">Tests:</span> <span class="t-green">6 passed</span>, 6 total</p>
           <p class="t-sum"><span class="t-label">Bugs found on this page:</span> <span data-bug-count>0</span> of 1 <span class="t-dim">&mdash; look closely</span></p>
-          <p class="t-cursor" aria-hidden="true"><span class="t-prompt">$</span> <span class="caret"></span></p>
+          <p class="t-hint">This terminal works. Type <kbd>help</kbd> and press Enter.</p>
+          </div>
+          <form class="t-input" data-terminal-form autocomplete="off" hidden>
+            <label for="term-in"><span class="t-prompt" aria-hidden="true">$</span><span class="visually-hidden">Type a terminal command</span></label>
+            <input id="term-in" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" placeholder="type help" data-terminal-input>
+          </form>
         </div>
-        <figcaption id="terminal-cap" class="visually-hidden">My career summarised as a test run: seven passing checks.</figcaption>
+        <figcaption id="terminal-cap" class="visually-hidden">My career summarised as a test run with six passing checks, followed by a terminal you can type commands into. Type help to list the commands.</figcaption>
       </figure>
     </section>
 
@@ -130,8 +136,8 @@
     <!-- ============ Numbers (all real) ============ -->
     <section class="wrap numbers" aria-label="At a glance">
       <dl class="numbers__grid">
-        <div class="reveal"><dt>Promotions earned</dt><dd data-count="2">2</dd><p>Support &rarr; QA in 2024. PR &rarr; Operations in 2026.</p></div>
-        <div class="reveal"><dt>Roles, 4 companies</dt><dd data-count="7">7</dd><p>Since Aug 2021: collections, support, SaaS QA, education ops.</p></div>
+        <div class="reveal"><dt>Promotions earned</dt><dd data-count="2">2</dd><p>Support &rarr; QA in 2024. Counselor &rarr; Operations in 2026.</p></div>
+        <div class="reveal"><dt>Roles, 4 companies</dt><dd data-count="6">6</dd><p>Since Aug 2021: collections, support, SaaS QA, education ops.</p></div>
         <div class="reveal"><dt>PC actions in J.A.R.V.I.S.</dt><dd data-count="65">65</dd><p>Plus 228 app-specific voice commands.</p></div>
         <div class="reveal"><dt>Languages</dt><dd data-count="2">2</dd><p>Hindi and English, spoken and written.</p></div>
       </dl>
@@ -146,34 +152,29 @@
       </header>
 
       <ol class="log">
-        <!-- Cerebellum Academy: three roles in one company -->
+        <!-- Cerebellum Academy: two roles in one company -->
         <li class="log__row log__row--current reveal">
-          <p class="log__when mono">Feb 2026 &ndash; Present</p>
+          <p class="log__when mono"><span class="state state--now">Current</span>Feb 2026 &ndash; Present</p>
           <div class="log__what">
-            <h3>Cerebellum Academy <span class="log__org">Noida &middot; medical exam prep &middot; three roles in one year</span></h3>
+            <h3>Cerebellum Academy <span class="log__org">Noida &middot; medical exam prep &middot; promoted after six months</span></h3>
             <ol class="path">
               <li class="path__step path__step--now">
-                <p class="path__role">Operations Executive <span class="badge">Promoted</span></p>
-                <p class="path__when mono small"><span class="placeholder">[Month]</span> 2026 &ndash; Present</p>
+                <p class="path__role">Operations Executive <span class="badge">Promoted</span> <span class="state state--now">Current</span></p>
+                <p class="path__when mono small">Aug 2026 &ndash; Present</p>
                 <p class="path__desc">Run order operations for the study material shipped to medical students: sorting incoming orders, preparing order data for tracking-ID generation, coordinating packing and dispatch, and keeping every record accurate across spreadsheets and backend data.</p>
               </li>
               <li class="path__step">
-                <p class="path__role">PR Team</p>
-                <p class="path__when mono small"><span class="placeholder">[Month]</span> &ndash; <span class="placeholder">[Month]</span> 2026</p>
-                <p class="placeholder-block">[1 line: what you handled in PR.]</p>
-              </li>
-              <li class="path__step">
-                <p class="path__role">Career Counselor</p>
-                <p class="path__when mono small">Feb 2026 &ndash; <span class="placeholder">[Month]</span> 2026</p>
+                <p class="path__role">Career Counselor <span class="state">Past</span></p>
+                <p class="path__when mono small">Feb 2026 &ndash; Jul 2026</p>
                 <p class="path__desc">Guided FMGE, MBBS, NEET-PG and INI-CET aspirants: assessed each student's level and target exam, recommended a study path, and supported them from onboarding to course completion.</p>
               </li>
             </ol>
           </div>
-          <p class="log__margin">Joined as a counselor, promoted to operations within the year.</p>
+          <p class="log__margin">Joined as a counselor in February, promoted to operations in August.</p>
         </li>
 
         <li class="log__row reveal">
-          <p class="log__when mono">Sep 2024 &ndash; Jul 2025</p>
+          <p class="log__when mono"><span class="state">Past</span>Sep 2024 &ndash; Jul 2025</p>
           <div class="log__what">
             <h3>Quality Analyst <span class="log__org">CloudPoint Technologies, Noida</span></h3>
             <p>Audited inbound and outbound calls and emails against company policy and client compliance rules. Led calibration sessions, kept the quality reports, and tracked recurring issues so team leads could fix scripts and coaching.</p>
@@ -182,7 +183,7 @@
           <p class="log__margin">Promoted from support to QA for attention to detail.</p>
         </li>
         <li class="log__row reveal">
-          <p class="log__when mono">Aug 2023 &ndash; Sep 2024</p>
+          <p class="log__when mono"><span class="state">Past</span>Aug 2023 &ndash; Sep 2024</p>
           <div class="log__what">
             <h3>Customer Support Specialist <span class="log__org">CloudPoint Technologies, Noida</span></h3>
             <p>Onboarded builder-industry clients onto the Builder.AI platform, troubleshot their issues, and passed what they reported back to the development team.</p>
@@ -190,14 +191,14 @@
           <p class="log__margin">First time relaying real user problems to developers.</p>
         </li>
         <li class="log__row reveal">
-          <p class="log__when mono">Aug 2022 &ndash; Jun 2023</p>
+          <p class="log__when mono"><span class="state">Past</span>Aug 2022 &ndash; Jun 2023</p>
           <div class="log__what">
             <h3>Customer Service Representative <span class="log__org">Radiate E Services, Noida</span></h3>
             <p>Handled inbound support for kitchen appliances, logged service requests accurately for resolution or escalation, and sold 10&ndash;15 annual maintenance contracts a day against target.</p>
           </div>
         </li>
         <li class="log__row reveal">
-          <p class="log__when mono">Aug 2021 &ndash; Jun 2022</p>
+          <p class="log__when mono"><span class="state">Past</span>Aug 2021 &ndash; Jun 2022</p>
           <div class="log__what">
             <h3>Collections Agent <span class="log__org">Fusion BPO Services, Noida</span></h3>
             <p>Ran outbound collections for IDFC First Bank and Dhani. Kept compliant scripts and audit-ready CRM records of every payment, promise and escalation.</p>
