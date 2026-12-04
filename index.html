@@ -1,308 +1,389 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Sangam Yadav — Portfolio</title>
-  <link rel="icon" href="data:;base64,=">
-  <!-- PRE-PAINT: ensure dark default and respect admin preview to avoid flicker -->
-<script>
-(function(){
-  try{
-    const PREVIEW_KEY = 'preview_content';
-    const P_THEME_KEY = 'portfolio-theme';
-    // preview_content takes precedence (admin)
-    const preview = localStorage.getItem(PREVIEW_KEY);
-    if(preview){
-      try{
-        const d = JSON.parse(preview);
-        if(d && d.theme && d.theme.mode === 'light') document.documentElement.classList.add('light-mode');
-        else document.documentElement.classList.remove('light-mode');
-        return;
-      }catch(e){}
-    }
-    // else use stored preference; default to dark
-    const stored = localStorage.getItem(P_THEME_KEY);
-    if(stored === 'light') document.documentElement.classList.add('light-mode');
-    else document.documentElement.classList.remove('light-mode');
-    // ensure default key exists
-    if(!stored) try{ localStorage.setItem(P_THEME_KEY, 'dark'); }catch(e){}
-  }catch(e){}
-})();
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sangam Yadav — QA &amp; Operations</title>
+  <meta name="description" content="Sangam Yadav: quality analyst turned operations executive, moving into software QA. Career record, testing method, projects and contact.">
+  <meta name="theme-color" content="#F4F1EA">
 
-  <link rel="stylesheet" href="styles.css">
-  <!-- Minimal runtime tokens & light-mode overrides to ensure immediate, consistent styling -->
-  <style>
-    :root{
-      --accent-a: #6be4ff;
-      --accent-b: #6a6aff;
-      --accent: linear-gradient(90deg,var(--accent-a),var(--accent-b));
-      --hero-glow: #6a6aff;
-      --bg: #071224;
-      --card-bg: rgba(255,255,255,0.02);
-      --text-main: #eaf7ff;
-      --muted: rgba(159,180,198,0.7);
-      --font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      --font-size-base: 16px;
-      --font-size-heading: 22px;
-      --scale: 1;
-      /* fine-grained text tokens */
-      --heading-color: var(--text-main);
-      --subheading-color: var(--muted);
-      --body-color: var(--text-main);
-      --btn-text: #071224;
-      --btn-bg: var(--accent-a);
-    }
-    /* Light override (when .light-mode class present) */
-    .light-mode{
-      --bg:#f6f8fb;
-      --text-main:#071224;
-      --muted:rgba(0,0,0,0.6);
-      --card-bg: rgba(0,0,0,0.03);
-      --heading-color: var(--text-main);
-      --subheading-color: var(--muted);
-      --body-color: var(--text-main);
-      --btn-text: #ffffff;
-      --btn-bg: var(--accent-b);
-    }
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sangam Yadav — QA &amp; Operations">
+  <meta property="og:description" content="Two promotions, one habit: check the work against the standard. Now bringing it to software testing.">
+  <meta property="og:image" content="assets/img/jarvis-hud.jpg">
 
-    /* apply tokens to elements that might otherwise blend on white */
-    body { background:var(--bg); color:var(--text-main); font-family:var(--font-family); font-size:var(--font-size-base); transform:scale(var(--scale)); transform-origin:top center; }
-    h1, .name { color: var(--heading-color); }
-    .subtitle, .muted { color: var(--subheading-color); }
-    p, .mini, .muted, .lead { color: var(--body-color); }
-    .btn.primary { color: var(--btn-text) !important; background: var(--btn-bg) !important; border: none; }
-    .card { background: var(--card-bg); }
-  </style>
-</head>
-<body>
-  <!-- PAGE LOADER: inserted immediately after <body> to avoid paint flicker -->
-  <div id="pageLoader" class="page-loader" role="status" aria-live="polite" aria-label="Page is loading">
-    <div class="loader-inner">
-      <div class="avatar loader-avatar" aria-hidden="true">SY</div>
-      <div class="loader-text">
-        <div class="loader-title">Please wait</div>
-        <div class="loader-sub">Page loading…</div>
-      </div>
-    </div>
-  </div>
-  <!-- /PAGE LOADER -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <!-- FORCE DEFAULT THEME: run BEFORE paint to avoid flicker (keeps behavior safe) -->
+  <!-- Apply saved / system theme before paint to avoid a flash -->
   <script>
-    (function(){
-      const PREVIEW_KEY = 'preview_content';
-      const P_THEME_KEY = 'portfolio-theme';
-      const root = document.documentElement;
-
-      const previewRaw = localStorage.getItem(PREVIEW_KEY);
-      const stored = localStorage.getItem(P_THEME_KEY);
-
+    (function () {
       try {
-        if (previewRaw) {
-          const data = JSON.parse(previewRaw);
-          if (data && data.theme && (data.theme.mode === 'light' || data.theme.mode === 'dark')) {
-            // respect explicit preview mode
-            localStorage.setItem(P_THEME_KEY, data.theme.mode === 'light' ? 'light' : 'dark');
-            if (data.theme.mode === 'light') root.classList.add('light-mode'); else root.classList.remove('light-mode');
-          } else {
-            // preview exists but no explicit mode — enforce dark by default unless user stored choice exists
-            if (!stored) localStorage.setItem(P_THEME_KEY, 'dark');
-            root.classList.remove('light-mode');
-          }
-        } else {
-          // no preview: ensure stored or default to dark
-          if (!stored) localStorage.setItem(P_THEME_KEY, 'dark');
-          // apply stored if present, otherwise keep dark
-          if (stored === 'light') root.classList.add('light-mode'); else root.classList.remove('light-mode');
-        }
-      } catch (e) {
-        // safety: force dark
-        try { localStorage.setItem(P_THEME_KEY, 'dark'); }catch(_) {}
-        root.classList.remove('light-mode');
-      }
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
     })();
   </script>
 
-  <!-- Header -->
-  <header class="site-header glass">
-    <div class="header-inner">
-      <a href="index.html" class="brand" style="text-decoration:none; color:inherit;">
-        <div class="avatar small" aria-hidden="true">SY</div>
-        <div class="brand-text">
-          <div class="brand-name">Sangam Yadav</div>
-          <div class="brand-sub">QA Analyst • BCA Student</div>
-        </div>
-      </a>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 
-      <nav class="nav" role="navigation" aria-label="Main navigation">
-        <a class="nav-link" href="/Portfolio/index.html">Home</a>
-        <a class="nav-link" href="/Portfolio/projects.html">Projects</a>
-        <a class="nav-link" href="/Portfolio/about.html">About</a>
-        <a class="nav-link" href="/Portfolio/contact.html">Contact</a>
-        <a class="btn small primary" id="downloadResumeHeader" href="assets/Sangam_Yadav_Resume.pdf" download>Resume</a>
-        <button id="themeToggleBtn" class="btn small" title="Toggle light / dark" aria-pressed="false">
-          <span id="themeIcon" aria-hidden="true">🌞</span>
-          <span class="mini" style="margin-left:6px">Theme</span>
-        </button>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="masthead__mark" href="#top" aria-label="Sangam Yadav, back to top">
+        <span class="mono">SY</span><span class="masthead__file mono">QA file / 2026</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav">
+          <li><a href="#record">Record</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#cases">Cases</a></li>
+          <li><a href="#toolkit">Toolkit</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-theme-toggle>
+        <span class="theme-toggle__icon" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main">
 
-    <!-- LEFT: Main content -->
-    <section class="glass hero" aria-label="Main hero">
-      <div class="hero-grid" style="position:relative;z-index:2">
-        <div class="avatar" aria-hidden="true" title="Sangam Yadav">SY</div>
-
-        <div class="name-title">
-          <div class="name">Sangam Yadav <span class="muted">• QA Analyst + BCA Student</span></div>
-          <div class="subtitle">Aspiring Developer — QA-focused, product-minded</div>
-
-          <div class="tagline">Turning ideas into clean digital experiences</div>
-
-          <div class="cta-row">
-            <a class="btn primary" href="assets/Sangam_Yadav_Resume.pdf" download>Download Resume</a>
-            <a class="btn" href="#projects" title="Explore Projects">Explore Projects</a>
-            <a class="btn" id="contactBtn" href="/Portfolio/contact.html">Contact</a>
-          </div>
-
-          <div class="meta">Quick: QA • Web • Automation • Call Audit • Communication</div>
+    <!-- ============ Cover ============ -->
+    <section class="cover wrap" id="top" aria-labelledby="cover-title">
+      <div class="cover__body">
+        <div class="cover__id">
+          <picture>
+            <source type="image/webp" srcset="assets/img/sangam-yadav-192.webp 192w, assets/img/sangam-yadav-384.webp 384w" sizes="88px">
+            <img src="assets/img/sangam-yadav-192.jpg" srcset="assets/img/sangam-yadav-384.jpg 384w, assets/img/sangam-yadav-192.jpg 192w" sizes="88px"
+                 width="192" height="192" alt="Sangam Yadav, smiling, in a plum blazer and white shirt">
+          </picture>
+          <p class="mono small">
+            <span class="status"><span class="status__dot" aria-hidden="true"></span>Open to software QA roles</span><br>
+            Noida, India &middot; Hindi &amp; English
+          </p>
         </div>
+
+        <h1 id="cover-title" class="cover__name" aria-label="Sangam Yadav">
+          <span class="line" aria-hidden="true"><span>Sangam</span></span>
+          <span class="line" aria-hidden="true"><span>Yadav<span class="cover__dot">.</span></span></span>
+        </h1>
+
+        <p class="cover__lede">
+          Quality analyst turned operations executive. I've spent years checking work against a
+          standard&nbsp;&mdash; calls, compliance, whole teams. <em>Now I want to do it for software.</em>
+        </p>
+
+        <p class="cover__actions">
+          <a class="btn" href="mailto:yadavsangam125@gmail.com">Write to me <span aria-hidden="true">&rarr;</span></a>
+          <a class="link-quiet" href="assets/sangam-yadav-resume.pdf" download>Download CV <span class="mono small">(PDF)</span></a>
+        </p>
       </div>
 
-      <!-- Skill cards -->
-      <div class="cards" style="z-index:2">
-        <div class="card" style="--i:0">
-          <div style="flex:1">
-            <div style="font-weight:700">Skills</div>
-            <div class="skill-list" aria-hidden="true">
-              <span class="skill-pill">HTML</span>
-              <span class="skill-pill">CSS</span>
-              <span class="skill-pill">JavaScript</span>
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">Excel</span>
-              <span class="skill-pill">Power BI</span>
-            </div>
-          </div>
+      <!-- A career, written as a passing test suite -->
+      <figure class="terminal" aria-labelledby="terminal-cap">
+        <div class="terminal__bar">
+          <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mono">sangam-yadav.test.js</span>
+          <button type="button" class="terminal__replay mono" data-replay>Run again</button>
         </div>
-
-        <div class="card" style="--i:1">
-          <div style="flex:1">
-            <div style="font-weight:700">Focus Areas</div>
-            <div class="mini muted" style="margin-top:6px">Quality assurance, test case design, automation basics, data-driven analysis, and communication audits.</div>
-          </div>
+        <div class="terminal__body mono" data-terminal>
+          <p class="t-cmd"><span class="t-prompt">$</span> npx test sangam-yadav</p>
+          <p class="t-file"><span class="t-pass">PASS</span> career.test.js</p>
+          <p class="t-ok">audits calls &amp; emails against compliance rules</p>
+          <p class="t-ok">leads calibration so every auditor scores alike</p>
+          <p class="t-ok">promoted: support &rarr; quality analyst <span class="t-dim">(2024)</span></p>
+          <p class="t-ok">promoted: PR team &rarr; operations executive <span class="t-dim">(2026)</span></p>
+          <p class="t-file"><span class="t-pass">PASS</span> projects.test.js</p>
+          <p class="t-ok">ships J.A.R.V.I.S. &mdash; 65 PC actions, works offline</p>
+          <p class="t-ok">asks &ldquo;Are you sure?&rdquo; before anything risky</p>
+          <p class="t-sum"><span class="t-label">Tests:</span> <span class="t-green">7 passed</span>, 7 total</p>
+          <p class="t-sum"><span class="t-label">Bugs found on this page:</span> <span data-bug-count>0</span> of 1 <span class="t-dim">&mdash; look closely</span></p>
+          <p class="t-cursor" aria-hidden="true"><span class="t-prompt">$</span> <span class="caret"></span></p>
         </div>
-
-        <div class="card" style="--i:2">
-          <div style="flex:1">
-            <div style="font-weight:700">Tools</div>
-            <div class="mini muted" style="margin-top:6px">Jira (placeholder), Postman (placeholder), Browser DevTools, Excel, Git (placeholder)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Projects -->
-      <div id="projects" class="cards" style="margin-top:20px">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div style="font-weight:700">Projects</div>
-        </div>
-
-        <div id="projectsGrid" class="projects-grid">
-          <div class="project glass" style="--i:0">
-            <div class="coming">Coming soon</div>
-            <div class="title">Project 1 — Call Audit Dashboard</div>
-            <div class="mini muted">Short case note — add later.</div>
-          </div>
-
-          <div class="project glass" style="--i:1">
-            <div class="coming">Coming soon</div>
-            <div class="title">Project 2 — Website Template</div>
-            <div class="mini muted">Template ready to replace.</div>
-          </div>
-
-          <div class="project glass" style="--i:2">
-            <div class="coming">Dummy</div>
-            <div class="title">Project 3 — Automation Script</div>
-            <div class="mini muted">Add details when ready.</div>
-          </div>
-        </div>
-      </div>
-
+        <figcaption id="terminal-cap" class="visually-hidden">My career summarised as a test run: seven passing checks.</figcaption>
+      </figure>
     </section>
 
-    <!-- RIGHT: Sidebar -->
-    <aside class="side">
-      <div id="about" class="glass card" style="--i:3">
-        <div style="font-weight:700">About</div>
-        <div class="mini muted" style="margin-top:8px">
-          I’m Sangam — QA Analyst and BCA student exploring web development and automation. I build clean, testable solutions and communicate findings clearly.
+    <!-- ============ Tool marquee ============ -->
+    <div class="marquee" aria-label="Tools and skills">
+      <ul class="marquee__track">
+        <li>Manual testing</li><li>Test case design</li><li>Jira</li><li>Postman</li><li>Browser DevTools</li>
+        <li>Git</li><li>Python</li><li>JavaScript</li><li>Excel</li><li>Power BI</li><li>Compliance audits</li><li>Calibration</li>
+      </ul>
+      <ul class="marquee__track" aria-hidden="true">
+        <li>Manual testing</li><li>Test case design</li><li>Jira</li><li>Postman</li><li>Browser DevTools</li>
+        <li>Git</li><li>Python</li><li>JavaScript</li><li>Excel</li><li>Power BI</li><li>Compliance audits</li><li>Calibration</li>
+      </ul>
+    </div>
+
+    <!-- ============ Numbers (all real) ============ -->
+    <section class="wrap numbers" aria-label="At a glance">
+      <dl class="numbers__grid">
+        <div class="reveal"><dt>Promotions earned</dt><dd data-count="2">2</dd><p>Support &rarr; QA in 2024. PR &rarr; Operations in 2026.</p></div>
+        <div class="reveal"><dt>Roles, 4 companies</dt><dd data-count="7">7</dd><p>Since Aug 2021: collections, support, SaaS QA, education ops.</p></div>
+        <div class="reveal"><dt>PC actions in J.A.R.V.I.S.</dt><dd data-count="65">65</dd><p>Plus 228 app-specific voice commands.</p></div>
+        <div class="reveal"><dt>Languages</dt><dd data-count="2">2</dd><p>Hindi and English, spoken and written.</p></div>
+      </dl>
+    </section>
+
+    <!-- ============ 01 Record ============ -->
+    <section class="section wrap" id="record" aria-labelledby="record-title">
+      <header class="section__head reveal">
+        <p class="section__num mono">&sect;01</p>
+        <h2 id="record-title">The record</h2>
+        <p class="section__note">Newest first. Every role involved checking work against a standard, and two of them ended in a promotion.</p>
+      </header>
+
+      <ol class="log">
+        <!-- Cerebellum Academy: three roles in one company -->
+        <li class="log__row log__row--current reveal">
+          <p class="log__when mono">Feb 2026 &ndash; Present</p>
+          <div class="log__what">
+            <h3>Cerebellum Academy <span class="log__org">Noida &middot; medical exam prep &middot; three roles in one year</span></h3>
+            <ol class="path">
+              <li class="path__step path__step--now">
+                <p class="path__role">Operations Executive <span class="badge">Promoted</span></p>
+                <p class="path__when mono small"><span class="placeholder">[Month]</span> 2026 &ndash; Present</p>
+                <p class="path__desc">Run order operations for the study material shipped to medical students: sorting incoming orders, preparing order data for tracking-ID generation, coordinating packing and dispatch, and keeping every record accurate across spreadsheets and backend data.</p>
+              </li>
+              <li class="path__step">
+                <p class="path__role">PR Team</p>
+                <p class="path__when mono small"><span class="placeholder">[Month]</span> &ndash; <span class="placeholder">[Month]</span> 2026</p>
+                <p class="placeholder-block">[1 line: what you handled in PR.]</p>
+              </li>
+              <li class="path__step">
+                <p class="path__role">Career Counselor</p>
+                <p class="path__when mono small">Feb 2026 &ndash; <span class="placeholder">[Month]</span> 2026</p>
+                <p class="path__desc">Guided FMGE, MBBS, NEET-PG and INI-CET aspirants: assessed each student's level and target exam, recommended a study path, and supported them from onboarding to course completion.</p>
+              </li>
+            </ol>
+          </div>
+          <p class="log__margin">Joined as a counselor, promoted to operations within the year.</p>
+        </li>
+
+        <li class="log__row reveal">
+          <p class="log__when mono">Sep 2024 &ndash; Jul 2025</p>
+          <div class="log__what">
+            <h3>Quality Analyst <span class="log__org">CloudPoint Technologies, Noida</span></h3>
+            <p>Audited inbound and outbound calls and emails against company policy and client compliance rules. Led calibration sessions, kept the quality reports, and tracked recurring issues so team leads could fix scripts and coaching.</p>
+            <p>Also trained and onboarded new agents across several campaigns, with refresher sessions when processes changed.</p>
+          </div>
+          <p class="log__margin">Promoted from support to QA for attention to detail.</p>
+        </li>
+        <li class="log__row reveal">
+          <p class="log__when mono">Aug 2023 &ndash; Sep 2024</p>
+          <div class="log__what">
+            <h3>Customer Support Specialist <span class="log__org">CloudPoint Technologies, Noida</span></h3>
+            <p>Onboarded builder-industry clients onto the Builder.AI platform, troubleshot their issues, and passed what they reported back to the development team.</p>
+          </div>
+          <p class="log__margin">First time relaying real user problems to developers.</p>
+        </li>
+        <li class="log__row reveal">
+          <p class="log__when mono">Aug 2022 &ndash; Jun 2023</p>
+          <div class="log__what">
+            <h3>Customer Service Representative <span class="log__org">Radiate E Services, Noida</span></h3>
+            <p>Handled inbound support for kitchen appliances, logged service requests accurately for resolution or escalation, and sold 10&ndash;15 annual maintenance contracts a day against target.</p>
+          </div>
+        </li>
+        <li class="log__row reveal">
+          <p class="log__when mono">Aug 2021 &ndash; Jun 2022</p>
+          <div class="log__what">
+            <h3>Collections Agent <span class="log__org">Fusion BPO Services, Noida</span></h3>
+            <p>Ran outbound collections for IDFC First Bank and Dhani. Kept compliant scripts and audit-ready CRM records of every payment, promise and escalation.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="log__edu reveal">
+        <p><span class="mono small">Education</span> Bachelor of Computer Applications, Amity University Online, Aug 2025 &ndash; in progress.</p>
+        <p><span class="mono small">Certificates</span> Amity University Online, Jul 2025: Leadership &amp; Motivation in Organizations &middot; Advanced Excel &middot; Professional &amp; Life Skills</p>
+      </div>
+    </section>
+
+    <!-- ============ 02 Method ============ -->
+    <section class="section section--band" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="section__num mono">&sect;02</p>
+          <h2 id="method-title">How I check things</h2>
+          <p class="section__note">The work on a contact-centre floor and the work of testing software share the same steps. Left is what I've done; right is where it carries over.</p>
+        </header>
+
+        <div class="ledger" role="table" aria-label="Audit practice compared with software testing">
+          <div class="ledger__row ledger__row--head" role="row">
+            <span role="columnheader" class="mono small">Step</span>
+            <span role="columnheader" class="mono small">On the floor</span>
+            <span role="columnheader" class="mono small">In software</span>
+          </div>
+          <div class="ledger__row reveal" role="row">
+            <h3 role="rowheader"><span class="mono">1</span> Know the standard</h3>
+            <p role="cell">Learn each client's compliance rules and scripts before scoring a single call.</p>
+            <p role="cell">Read the requirements and acceptance criteria before writing a test.</p>
+          </div>
+          <div class="ledger__row reveal" role="row">
+            <h3 role="rowheader"><span class="mono">2</span> Score against it</h3>
+            <p role="cell">Audit calls and emails on accuracy, tone and script adherence.</p>
+            <p role="cell">Run test cases and compare actual results with expected ones.</p>
+          </div>
+          <div class="ledger__row reveal" role="row">
+            <h3 role="rowheader"><span class="mono">3</span> Calibrate</h3>
+            <p role="cell">Lead calibration sessions so every auditor scores the same call the same way.</p>
+            <p role="cell">Agree on severity and priority so bugs are triaged consistently.</p>
+          </div>
+          <div class="ledger__row reveal" role="row">
+            <h3 role="rowheader"><span class="mono">4</span> Write it so it lands</h3>
+            <p role="cell">Give agents feedback specific enough to change the next call.</p>
+            <p role="cell">File bug reports with clear steps, evidence and expected behaviour.</p>
+          </div>
+          <div class="ledger__row reveal" role="row">
+            <h3 role="rowheader"><span class="mono">5</span> Watch the pattern</h3>
+            <p role="cell">Track recurring issues in quality reports and feed them into coaching.</p>
+            <p role="cell">Spot repeat failures, add regression checks, raise root causes.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <form id="contact" class="glass contact-form" style="--i:4" onsubmit="return handleContact(event)" aria-label="Contact">
-        <div style="font-weight:700">Contact</div>
+    <!-- ============ 03 Cases ============ -->
+    <section class="section wrap" id="cases" aria-labelledby="cases-title">
+      <header class="section__head reveal">
+        <p class="section__num mono">&sect;03</p>
+        <h2 id="cases-title">Case files</h2>
+        <p class="section__note">Things I've built to learn by doing.</p>
+      </header>
 
-        <label for="name">Your name</label>
-        <input id="name" name="name" placeholder="Your name" required />
+      <article class="case case--lead reveal" aria-labelledby="case-jarvis">
+        <figure class="case__fig">
+          <picture>
+            <source type="image/webp" srcset="assets/img/jarvis-hud-740.webp 740w, assets/img/jarvis-hud.webp 1480w" sizes="(min-width: 960px) 58vw, 100vw">
+            <img src="assets/img/jarvis-hud.jpg" width="1480" height="900" loading="lazy" decoding="async"
+                 alt="The J.A.R.V.I.S. desktop HUD: system vitals, network graph, active window commands and a conversation log.">
+          </picture>
+          <figcaption class="mono small">Fig. 1 &mdash; The live system HUD.</figcaption>
+        </figure>
+        <div class="case__text">
+          <p class="mono small case__id">Case 01 &middot; Python 3.12 &middot; Windows 10/11 &middot; MIT</p>
+          <h3 id="case-jarvis">J.A.R.V.I.S. for Windows</h3>
+          <p>A voice assistant that controls the whole PC: apps, windows, volume, Wi-Fi, reminders, dictation. Wake word and speech recognition run fully offline with Whisper; online, it can switch to a neural voice and Claude.</p>
+          <ul class="facts">
+            <li><strong>65</strong> PC actions</li>
+            <li><strong>228</strong> app-specific commands</li>
+          </ul>
+          <p class="case__qa"><span class="mono small">QA note</span> Risky actions such as shut down or emptying the Recycle Bin always ask &ldquo;Are you sure?&rdquo; first. I designed for the mistake before it happens.</p>
+          <p class="case__links">
+            <a href="https://github.com/mrs1ddharthyadav/Jarvis">Source on GitHub <span aria-hidden="true">&nearr;</span></a>
+            <a href="https://github.com/mrs1ddharthyadav/Jarvis/releases/latest">Latest release <span aria-hidden="true">&nearr;</span></a>
+          </p>
+        </div>
+      </article>
 
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+      <div class="case-pair">
+        <article class="case case--pending reveal" aria-labelledby="case-dashboard">
+          <p class="mono small case__id">Case 02 &middot; In progress</p>
+          <h3 id="case-dashboard">Call audit dashboard</h3>
+          <p>A dashboard for call-quality scores, built from the kind of audit data I worked with every day.</p>
+          <p class="placeholder-block">[Add: tools used (Excel / Power BI?), one screenshot, and what question the dashboard answers.]</p>
+        </article>
 
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="4" placeholder="Hi Sangam — I’d like to talk about..." required></textarea>
+        <article class="case case--small reveal" aria-labelledby="case-site">
+          <p class="mono small case__id">Case 03 &middot; HTML, CSS, JS</p>
+          <h3 id="case-site">This site</h3>
+          <p>Hand-written, no framework, no tracking. Checked for contrast, keyboard use and small-screen overflow, and it has one deliberate bug for you to find.</p>
+          <p class="case__links"><a href="https://github.com/mrs1ddharthyadav/Portfolio">View the source <span aria-hidden="true">&nearr;</span></a></p>
+        </article>
+      </div>
+    </section>
 
-        <div class="contact-actions">
-          <button class="btn primary" type="submit">Send Message</button>
-          <a class="btn" id="emailBtn" href="#" title="Email">Email</a>
+    <!-- ============ 04 Toolkit ============ -->
+    <section class="section wrap" id="toolkit" aria-labelledby="toolkit-title">
+      <header class="section__head reveal">
+        <p class="section__num mono">&sect;04</p>
+        <h2 id="toolkit-title">Toolkit</h2>
+        <p class="section__note">No skill bars or percentages. Just what I use, grouped by how I use it.</p>
+      </header>
+
+      <dl class="toolkit">
+        <div class="toolkit__row reveal">
+          <dt>Daily practice</dt>
+          <dd>Call &amp; email auditing &middot; Compliance checks &middot; <button type="button" class="bug" data-bug aria-label="Calibration. This word has a deliberate typo; activate to report the bug.">Calibartion</button> &middot; Quality control &amp; 7 QC tools &middot; Quality reporting &middot; Feedback &amp; coaching &middot; Order &amp; dispatch operations</dd>
+        </div>
+        <div class="toolkit__row reveal">
+          <dt>Tools</dt>
+          <dd>Excel &middot; Power BI &middot; Jira &middot; Postman &middot; Browser DevTools &middot; Git &middot; CRM &amp; call-scoring systems &middot; Microsoft 365</dd>
+        </div>
+        <div class="toolkit__row reveal">
+          <dt>Building</dt>
+          <dd>HTML &amp; CSS &middot; JavaScript &middot; Python &middot; C&nbsp;&mdash; <em>learned by building the projects above</em></dd>
+        </div>
+        <div class="toolkit__row reveal">
+          <dt>Learning now</dt>
+          <dd>Databases, programming and web development through my BCA</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ 05 Contact ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__inner">
+        <p class="section__num mono">&sect;05</p>
+        <h2 id="contact-title" class="contact__title">Need someone who reads the fine print?</h2>
+        <p class="contact__lede">I'm looking for a software QA or testing role. Email is the fastest way to reach me.</p>
+
+        <div class="contact__email">
+          <a href="mailto:yadavsangam125@gmail.com">yadavsangam125@gmail.com</a>
+          <button type="button" class="copy" data-copy="yadavsangam125@gmail.com">Copy</button>
+          <span class="copy__status mono small" role="status" aria-live="polite"></span>
         </div>
 
-        <div style="margin-top:10px" class="mini">Or connect: <a id="linkedin" class="mini" href="https://www.linkedin.com/in/sangamyadavqa" target="_blank" rel="noopener">LinkedIn</a></div>
-      </form>
-
-      <div class="glass card mini" style="--i:5">
-        <div style="font-weight:700">Micro-copy tips</div>
-        <ul style="padding-left:16px;margin:8px 0 0 0">
-          <li>Short headlines (3–6 words)</li>
-          <li>One strong CTA above the fold</li>
+        <ul class="contact__links">
+          <li><a href="https://www.linkedin.com/in/sangamyadavqa">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+          <li><a href="https://github.com/mrs1ddharthyadav">GitHub <span aria-hidden="true">&nearr;</span></a></li>
+          <li><a href="assets/sangam-yadav-resume.pdf" download>CV, PDF</a></li>
         </ul>
       </div>
-
-    </aside>
-
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer glass">
-    <div class="footer-inner">
-      <div class="footer-left">© <span id="year"></span> Sangam Yadav</div>
-      <div class="footer-right">
-        <a class="mini muted" href="/Portfolio/privacy.html">Privacy</a>
-        <a class="mini muted" href="/Portfolio/terms.html">Terms</a>
-        <a class="mini muted" id="linkedinFooter" href="https://www.linkedin.com/in/sangamyadavqa" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+  <footer class="footer">
+    <div class="wrap footer__inner mono small">
+      <p>&copy; <span data-year>2026</span> Sangam Yadav</p>
+      <p>Hand-built. No cookies, no trackers. One bug, on purpose.</p>
+      <p><a href="#top">Back to top &uarr;</a></p>
     </div>
   </footer>
 
-  <!-- THEME SCRIPT (keeps design unchanged, makes dark default, supports preview & toggle) -->
-  <script src="script.js"></script>
-  <script>
-    // small safety: ensure theme toggle button present and aria reflects current mode
-    (function(){
-      const root = document.documentElement;
-      const btn = document.getElementById('themeToggleBtn');
-      const icon = document.getElementById('themeIcon');
-      const stored = localStorage.getItem('portfolio-theme') || 'dark';
-      if(btn && icon){
-        const isLight = root.classList.contains('light-mode') || stored === 'light';
-        icon.textContent = isLight ? '🌞' : '🌙';
-        btn.setAttribute('aria-pressed', String(isLight));
-      }
-      // set year text if script.js didn't
-      try { document.getElementById('year').textContent = new Date().getFullYear(); }catch(e){}
-    })();
-  </script>
+  <!-- Bug hunt: the floating hint and the report dialog -->
+  <p class="hunt mono small" data-hunt role="status" aria-live="polite">
+    <span class="hunt__icon" aria-hidden="true">&#x1F41E;</span>
+    <span data-hunt-text>There's one bug on this page. Can you find it?</span>
+  </p>
+
+  <dialog class="report" data-report aria-labelledby="report-title">
+    <form method="dialog">
+      <p class="mono small report__id">BUG-001 &middot; Severity: Low &middot; Status: Fixed</p>
+      <h2 id="report-title">Nice catch. You found it.</h2>
+      <dl class="report__fields">
+        <div><dt>Where</dt><dd>&sect;04 Toolkit, &ldquo;Daily practice&rdquo;</dd></div>
+        <div><dt>Actual</dt><dd>&ldquo;Calibartion&rdquo;</dd></div>
+        <div><dt>Expected</dt><dd>&ldquo;Calibration&rdquo;</dd></div>
+        <div><dt>Steps</dt><dd>Read the page carefully. That's the whole job.</dd></div>
+      </dl>
+      <p>Spotting this kind of thing is what I do all day. Imagine what I'd find in your product.</p>
+      <div class="report__actions">
+        <a class="btn" href="#contact" data-close-to-contact>Let's talk <span aria-hidden="true">&rarr;</span></a>
+        <button class="link-quiet" value="close">Close</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
