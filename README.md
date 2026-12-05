@@ -1,32 +1,43 @@
 # Sangam Yadav — Portfolio
 
 Personal site for Sangam Yadav: quality analyst turned operations executive, moving into software QA.
-The design is an **audit report** (paper, ink and one red pencil), with an interactive layer aimed at software teams.
+The home page is a **3D driving game**: drive a neon car around a night-time world where every part of the portfolio is a place you can visit. A plain scrolling version (the **classic site**, designed as an audit report) is one click away for anyone who prefers to read.
 
-Plain HTML, CSS and JavaScript. No framework, no build step, no cookies or trackers.
+Plain HTML, CSS and JavaScript. No build step, no cookies or trackers. The game uses [Three.js](https://threejs.org/) 0.170 from the jsDelivr CDN.
 
-## What's on the page
+## Drive mode (`index.html`)
+
+- **Controls.** WASD or arrow keys to drive, Shift for nitro, Space to drift, R to reset, T for fast travel, M for sound. Phones get on-screen buttons.
+- **Zones.** Glowing rings open an info panel: Player profile, a Career Highway with six level gates (2021 to now, promotions marked), billboards for Windows Assistant and Habbit Strick, knockable Skill Crates, a floating CV, a Contact tower and an arch to the classic site.
+- **Bug hunt.** Five bugs are hidden around the map; the HUD counts them.
+- **Extras.** Jump ramp, roundabout, minimap, speedometer, nitro gauge, synthesized engine sound (no audio files), bloom on desktop.
+- **Fallbacks.** Without WebGL or JavaScript the page points to the classic site. Add `?debug` to the URL to expose a test hook (`window.__drive`).
+
+## Classic site (`classic.html`)
+
 
 - **Test-runner hero.** The career is shown as a passing test suite that types itself out, with a *Run again* button.
 - **A terminal you can type into.** After the test run, visitors get a prompt. `help` lists the commands: `about`, `experience`, `skills`, `projects`, `cv`, `contact`, `email`, `linkedin`, `github`, `ls`, `cd <section>`, `theme`, `test`, `bug`, `history`, `echo`, `date`, `whoami`, `clear`. It has Tab completion, ↑/↓ history and "did you mean" suggestions for typos. `experience` and `skills` read from the page, so they never drift from it.
 - **Bug hunt.** One deliberate typo is hidden on the page. Finding it opens a formatted bug report. It's a small demo of the QA mindset.
 - **Light and dark themes.** Follows the system setting and remembers the visitor's choice.
 - **Motion.** Kinetic name reveal, tools marquee, count-up numbers, and scroll-driven reveals plus a progress bar in browsers that support CSS scroll timelines. All motion is switched off under `prefers-reduced-motion`.
-- **Sections.** Record (with the Cerebellum Academy promotion path), Method, Case files (J.A.R.V.I.S.), Toolkit, CV, Contact.
+- **Sections.** Record (with the Cerebellum Academy promotion path), Method, Case files (Windows Assistant, Habbit Strick), Toolkit, CV, Contact.
 - **ATS-friendly CV.** `cv/` is a readable web version with a download button. The PDF uses one column, standard headings, a real text layer in Calibri, and month-year dates on every role, so automated résumé screeners parse it cleanly.
 
 ## Structure
 
 ```
 .
-├── index.html                  # the site (one page)
+├── index.html                  # drive mode (3D game home page)
+├── classic.html                # the classic one-page site
+├── css/game.css, js/game.js    # drive mode styles and game code
 ├── 404.html                    # GitHub Pages "not found" page
 ├── cv/index.html               # source of the CV; print it to regenerate the PDF
 ├── css/styles.css              # design tokens (light + dark) and all styles
 ├── js/main.js                  # terminal, theme, counters, nav highlight, bug hunt, copy email
 └── assets/
     ├── sangam-yadav-resume.pdf # the CV (generated from cv/index.html)
-    └── img/                    # favicon, portrait, J.A.R.V.I.S. screenshots
+    └── img/                    # favicon, portrait, Windows Assistant screenshots
 ```
 
 ## Run locally
@@ -35,7 +46,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no cookies or track
 python -m http.server 8000
 ```
 
-Open http://localhost:8000. Opening `index.html` straight from disk also works. Only the **Copy** button hides, because browsers block the clipboard on `file://`.
+Open http://localhost:8000. Use a local server: the game loads ES modules, which browsers block on `file://`.
 
 ## Update the CV
 
@@ -64,7 +75,7 @@ Type: **Fraunces** (display), **IBM Plex Sans** (body), **IBM Plex Mono** (label
 
 ## Still to fill in
 
-Shown on the page as red `[placeholder]` markers. Search `index.html` for `placeholder`:
+Shown on the page as red `[placeholder]` markers. Search `classic.html` for `placeholder`:
 
 1. Cerebellum Academy: the months you moved to the PR team and to Operations Executive.
 2. Cerebellum Academy: one line on what you did in the PR team.

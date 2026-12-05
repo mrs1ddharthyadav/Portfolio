@@ -178,7 +178,10 @@
       head("Case files:");
       var p1 = el("span", "", "Voice assistant for Windows, 65 PC actions, offline. ");
       p1.appendChild(link("source", "https://github.com/mrs1ddharthyadav/Jarvis"));
-      row("J.A.R.V.I.S.", p1);
+      row("Windows Assistant", p1);
+      var p2 = el("span", "", "Private habit tracker for Android, Windows and web, AES-256 encrypted. ");
+      p2.appendChild(link("source", "https://github.com/mrs1ddharthyadav/habbitstrick"));
+      row("Habbit Strick", p2);
       row("Audit dashboard", "Call-quality scores dashboard. In progress.");
       var p3 = el("span", "", "Hand-written HTML, CSS and JS, including this terminal. ");
       p3.appendChild(link("source", "https://github.com/mrs1ddharthyadav/Portfolio"));
